@@ -312,6 +312,23 @@ export default function Home() {
           <HeaderLinks client={client} />
         </header>
 
+        <nav className="module-actions" aria-label="Incognito demo">
+          <button
+            type="button"
+            className="is-primary"
+            onClick={() => {
+              const incognito = demoModules.find(
+                ({ id }) => id === "incognito",
+              );
+              if (incognito) {
+                selectModule(incognito);
+              }
+            }}
+          >
+            Compare Normal and Incognito
+          </button>
+        </nav>
+
         <section
           className={`machine ${selectedModule ? "has-selection" : ""} ${needsAccess ? "needs-access" : ""} ${connected ? "is-connected" : ""}`}
         >

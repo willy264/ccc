@@ -15,6 +15,7 @@ import {
   PackagePlus,
   PiggyBank,
   Rocket,
+  ShieldCheck,
   Signature,
   Sparkles,
   Stamp,
@@ -28,6 +29,7 @@ import { CreateSporeClusterModule } from "./modules/create-spore-cluster-module"
 import { DepGroupModule } from "./modules/dep-group-module";
 import { DeployerModule } from "./modules/deployer-module";
 import { HashModule } from "./modules/hash-module";
+import { IncognitoModule } from "./modules/incognito/incognito-module";
 import {
   IssueXUdtSusModule,
   IssueXUdtTypeIdModule,
@@ -184,6 +186,15 @@ export const demoModules: readonly DemoModule[] = defineModules([
     icon: ArrowLeftRight,
     access: "signer",
     component: TransferModule,
+  },
+  {
+    name: "Incognito",
+    description:
+      "Compare Normal and Incognito payments with public testnet fixtures and simulated chain steps.",
+    group: "Transaction",
+    icon: ShieldCheck,
+    access: "local",
+    component: IncognitoModule,
   },
   {
     name: "Transfer xUDT",
