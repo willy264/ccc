@@ -1,5 +1,11 @@
 import type { ccc } from "@ckb-ccc/connector-react";
-import { Droplets, Languages, Search, SquareTerminal } from "lucide-react";
+import {
+  Droplets,
+  Languages,
+  Search,
+  ShieldCheck,
+  SquareTerminal,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { Dropdown } from "./dropdown";
 import { getExplorerBaseUrl } from "./explorer-link";
@@ -11,6 +17,14 @@ export function HeaderLinks({ client }: { client: ccc.Client }) {
 
   return (
     <nav className={styles.root} aria-label="CCC links">
+      <a
+        className={styles.link}
+        href="#incognito"
+        aria-label="Compare Normal and Incognito"
+        title="Compare Normal and Incognito"
+      >
+        <ShieldCheck aria-hidden="true" />
+      </a>
       <HeaderLink href="https://live.ckbccc.com/" label="CCC Live">
         <SquareTerminal />
       </HeaderLink>
